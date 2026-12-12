@@ -1,8 +1,44 @@
+
+# Python
 .venv/
 __pycache__/
-*.pyc
-/data/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Cookies and credentials
 cookies.json
 cookies.txt
 *cookies*.txt
-.env
+
+# Generated data and downloads
+/data/
+downloads/
+*.mp3
+*.mp4
+*.wav
+*.m4a
+
+# Model files
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
