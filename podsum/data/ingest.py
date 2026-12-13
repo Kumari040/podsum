@@ -171,6 +171,9 @@ def _ytdlp_run(url: str, out_dir: Path, cookies_file: str | None, cookies_from_b
 
     opts = {
         "format": "bestaudio/best",
+        "js_runtimes": {
+            "deno": {}
+        },
         "outtmpl": str(out_dir / "download.%(ext)s"),
         "noplaylist": True,                       # a &list= in the link must not download a whole playlist
         "quiet": True, "no_warnings": True, "noprogress": True,
