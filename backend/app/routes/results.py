@@ -76,35 +76,36 @@ def get_job_result(job_id: str):
     )
 
     primary_result = method_results[primary_method]
+    # 7. Prepare the response in the format expected by the frontend
 
-    # 7. Prepare the response
+    video_url = meta.get("source") or primary_result.get("url", "")
+
+    # Identify whether the source was a YouTube video or an uploaded file.
+    source_type = "youtube" if meta.get("video_id") else "upload"
+
+    # Convert the pipeline transcript into the frontend's expected format.
+    transcript_segments = [
+        {
+            "start": segment.get("start", 0),
+            "end": segment.get("end", 0),
+            "text": segment.get("text", "")
+        }
+        for segment in transcript.get("segments", [])
+    ]
+
+    tldr = primary_result.get("tldr", "")
+
     response = {
         "job_id": job_id,
-        "status": job["status"],
+        "title": meta.get("title") or primary_result.get("source", "Untitled"),
+        "source": source_type,
+        "duration": meta.get("duration", primary_result.get("duration")),
         "method": job["method"],
-
-        "video": {
-            "title": meta.get("title", primary_result.get("source")),
-            "url": meta.get("source", primary_result.get("url")),
-            "video_id": meta.get("video_id", primary_result.get("video_id")),
-            "duration": meta.get("duration", primary_result.get("duration")),
-            "uploader": meta.get("uploader"),
-            "language": transcript.get("language")
-        },
-
-        "summary": {
-            "tldr": primary_result.get("tldr", "")
-        },
-
+        "tldr": tldr,
+        "overview": tldr,
+        "transcript": transcript_segments,
         "chapters": primary_result.get("chapters", []),
-
-        "transcript": transcript,
-
-        "sentences": sentences,
-
-        "warnings": primary_result.get("warnings", []),
-
-        "method_results": method_results
+        "warnings": primary_result.get("warnings", [])
     }
 
     return response

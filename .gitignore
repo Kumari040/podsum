@@ -42,3 +42,9 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+podsum-test.zip
+/zip-test/
+
+# TypeScript build cache
+*.tsbuildinfo

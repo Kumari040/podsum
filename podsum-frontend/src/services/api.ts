@@ -15,17 +15,19 @@ export async function createUploadJob(file: File, method: ChapterMethod) {
   const body = new FormData()
   body.append('file', file)
   body.append('chapter_method', method)
-  const { data } = await api.post<CreateJobResponse>('/api/jobs', body)
+  const { data } = await api.post<CreateJobResponse>('/api/jobs/upload', body)
   return data
 }
 
+
 export async function createYoutubeJob(url: string, method: ChapterMethod) {
   const { data } = await api.post<CreateJobResponse>('/api/jobs', {
-    youtube_url: url,
-    chapter_method: method,
+    url,
+    method,
   })
   return data
 }
+
 
 export async function getJobStatus(jobId: string) {
   const { data } = await api.get<JobStatusResponse>(`/api/jobs/${jobId}`)
